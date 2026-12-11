@@ -25,10 +25,17 @@ MAX_REWRITES = 2        # max query rewrites in the graph
 
 # ---------- Semantic cache ----------
 CACHE_ENABLED = True
-CACHE_DISTANCE_THRESHOLD = 0.10   # cosine distance; 0 = identical, lower = stricter
+CACHE_DISTANCE_THRESHOLD = 0.20   # cosine distance; 0 = identical, lower = stricter
 
 # ---------- Upload limits ----------
 MAX_FILE_MB = 5
 
 if not OPENAI_API_KEY:
     raise ValueError("OPENAI_API_KEY not found. Add it to your .env file.")
+
+#for hybrid retriever
+HYBRID_ENABLED = False  # Set to True to enable hybrid retriever (semantic + BM25)
+FETCH_K = 10
+SEMANTIC_WEIGHT = 1.0
+KEYWORD_WEIGHT = 1.0
+RRF_K = 60

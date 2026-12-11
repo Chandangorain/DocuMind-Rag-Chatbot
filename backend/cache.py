@@ -26,7 +26,7 @@ def _open_cache(session_id: str):
         collection_name=get_cache_name(session_id),
         embedding_function=get_embeddings(),
         persist_directory=str(DB_DIR),
-        collection_metadata={"hnsw:space": "cosine"},   # distance = 1 - similarity
+        collection_metadata={"hnsw:space": "cosine"},   # distance = 1 - similarity . it tells Chroma to measure cosine distance.
     )
 
 
