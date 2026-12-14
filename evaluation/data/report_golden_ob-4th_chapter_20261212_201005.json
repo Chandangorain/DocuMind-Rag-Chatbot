@@ -1,0 +1,325 @@
+{
+  "dataset": "golden_ob-4th_chapter",
+  "k": 5,
+  "neighbor_window": 1,
+  "hybrid_settings": {
+    "fetch_k": 10,
+    "semantic_weight": 1.0,
+    "keyword_weight": 0.5,
+    "rrf_k": 60
+  },
+  "results": {
+    "OVERALL": {
+      "semantic": {
+        "questions": 37,
+        "recall_strict": 0.9459459459459459,
+        "recall_lenient": 1.0,
+        "mrr_strict": 0.7900900900900901,
+        "mrr_lenient": 0.8806306306306307
+      },
+      "hybrid": {
+        "questions": 37,
+        "recall_strict": 0.8648648648648649,
+        "recall_lenient": 1.0,
+        "mrr_strict": 0.75,
+        "mrr_lenient": 0.8986486486486487
+      }
+    },
+    "CONCEPTUAL questions": {
+      "semantic": {
+        "questions": 18,
+        "recall_strict": 0.8888888888888888,
+        "recall_lenient": 1.0,
+        "mrr_strict": 0.7148148148148148,
+        "mrr_lenient": 0.8287037037037037
+      },
+      "hybrid": {
+        "questions": 18,
+        "recall_strict": 0.7222222222222222,
+        "recall_lenient": 1.0,
+        "mrr_strict": 0.6388888888888888,
+        "mrr_lenient": 0.8287037037037037
+      }
+    },
+    "SPECIFIC questions": {
+      "semantic": {
+        "questions": 19,
+        "recall_strict": 1.0,
+        "recall_lenient": 1.0,
+        "mrr_strict": 0.8614035087719298,
+        "mrr_lenient": 0.9298245614035089
+      },
+      "hybrid": {
+        "questions": 19,
+        "recall_strict": 1.0,
+        "recall_lenient": 1.0,
+        "mrr_strict": 0.8552631578947368,
+        "mrr_lenient": 0.9649122807017543
+      }
+    }
+  },
+  "hybrid_better": 3,
+  "hybrid_worse": 6,
+  "same": 28,
+  "per_question": [
+    {
+      "question": "What are the causes of Organizational Politics mentioned in the passage?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::0",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What factors contribute to political behavior among employees in an organization?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::1",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are some factors that can promote political activities within an organization?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::2",
+      "semantic_rank": 5,
+      "hybrid_rank": 3
+    },
+    {
+      "question": "What are some positive and negative effects of workplace politics?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::3",
+      "semantic_rank": 5,
+      "hybrid_rank": null
+    },
+    {
+      "question": "What are the negative effects of excessive organizational politics mentioned in the passage?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::4",
+      "semantic_rank": 3,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are some positive outcomes of political activities within an organization?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::5",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are some positive effects of organizational politics mentioned in the passage?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::6",
+      "semantic_rank": 2,
+      "hybrid_rank": 3
+    },
+    {
+      "question": "What are some negative impacts of political behavior in the workplace?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::7",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are some negative effects of organizational politics listed in the flow chart?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::9",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are some effective ways to handle political behavior in organizations?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::10",
+      "semantic_rank": 2,
+      "hybrid_rank": 2
+    },
+    {
+      "question": "What is one method for managing political behaviour mentioned in the passage?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::11",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are some benefits of fair treatment and ethical practices in the workplace?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::12",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What is one benefit of involving employees in decision-making?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::13",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are the benefits of promoting collaboration among employees?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::14",
+      "semantic_rank": 3,
+      "hybrid_rank": null
+    },
+    {
+      "question": "What should organizations provide training on?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::15",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are some common reasons for disagreements within an organization?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::16",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What can create conflict when employees are not clear about their duties and responsibilities?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::17",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are the stages involved in the process of conflict development?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::18",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are the two types of outcomes mentioned in the passage regarding the end of a conflict?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::19",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are the potential effects of conflict in an organization?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::20",
+      "semantic_rank": null,
+      "hybrid_rank": null
+    },
+    {
+      "question": "What is the first step of the negotiation process?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::21",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What factors do both parties agree on to ensure a successful negotiation?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::22",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are the three stages of negotiation mentioned in the passage?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::23",
+      "semantic_rank": 1,
+      "hybrid_rank": 4
+    },
+    {
+      "question": "What are the stages involved in the negotiation process?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::24",
+      "semantic_rank": 3,
+      "hybrid_rank": 2
+    },
+    {
+      "question": "What are some advantages of negotiation mentioned in the passage?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::25",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What is the relationship between how an organization is structured and its ability to achieve goals?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::26",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What is one benefit of better communication in an organization?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::27",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "How does having a clear authority structure benefit an organization?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::28",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What is the final outcome of the flow chart shown in the passage?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::29",
+      "semantic_rank": 3,
+      "hybrid_rank": 3
+    },
+    {
+      "question": "What is the meaning of organizational climate and what are some of its key features?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::30",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are the characteristics that influence organizational climate?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::31",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "How does the environment within an organization evolve over time?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::32",
+      "semantic_rank": 1,
+      "hybrid_rank": 2
+    },
+    {
+      "question": "What is the conclusion about the impact of a positive organizational climate on employee satisfaction?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::33",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What distinguishes the feelings of employees about their workplace from the overall behavior and values of an organization?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::34",
+      "semantic_rank": null,
+      "hybrid_rank": null
+    },
+    {
+      "question": "What are the four steps in the process of Collective Bargaining?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::35",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "question": "What are the key steps involved in the process of finalizing a contract?",
+      "style": "conceptual",
+      "chunk_id": "ob-4th chapter.pdf::36",
+      "semantic_rank": 2,
+      "hybrid_rank": null
+    },
+    {
+      "question": "What are some advantages of collective bargaining?",
+      "style": "specific",
+      "chunk_id": "ob-4th chapter.pdf::37",
+      "semantic_rank": 1,
+      "hybrid_rank": 1
+    }
+  ]
+}

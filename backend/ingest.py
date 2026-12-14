@@ -58,9 +58,9 @@ def ingest_pdf(file, session_id: str) -> int:
         chunk_overlap=CHUNK_OVERLAP,
     )
     chunks = splitter.split_documents(pages)
-    for chunk in chunks:
+    for i, chunk in enumerate(chunks):
         chunk.metadata["source"] = filename  # show filename, not the full path
-
+        chunk.metadata["chunk_index"] = i    # position of the chunk in this file
     # 5. Embed + store in this session's collection
     db = Chroma(
         collection_name=get_collection_name(session_id),

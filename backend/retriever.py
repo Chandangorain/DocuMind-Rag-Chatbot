@@ -50,8 +50,9 @@ class HybridRetriever:
     so graph.py works without any change.
     """
 
-    def __init__(self, db: Chroma):
+    def __init__(self, db: Chroma, k: int = TOP_K):
         self.db = db
+        self.k = k  # how many chunks invoke() returns
 
         # Load every chunk of this session's collection and build the BM25 index.
         data = db.get(include=["documents", "metadatas"])
