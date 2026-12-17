@@ -1,3 +1,7 @@
+#  pdf -> ingest -> chunks - > select chunks -> ask LLM for questions ->Save questions + expected chunk IDs - >  save JSON
+
+
+
 r"""
 Builds a golden set from a PDF: test questions + the chunk that answers each one.
 
@@ -8,9 +12,9 @@ evaluator searches exactly the same chunks). The questions are saved as JSON.
 """
 import json
 import random
-import re
-import sys
-from datetime import datetime, timezone
+import re   #Clean the PDF filename using regular expressions
+import sys  #Read command-line arguments and exit
+from datetime import datetime, timezone # for timestamp in the JSON
 from pathlib import Path
 
 from langchain_chroma import Chroma
@@ -22,14 +26,14 @@ from backend.config import (
     CHUNK_SIZE,
     CHUNK_OVERLAP,
     EVAL_GENERATOR_MODEL,
-    EVAL_MAX_CHUNKS,
+    EVAL_MAX_CHUNKS,    #Maximum number of chunks selected for generating questions.
     EVAL_QUESTIONS_PER_CHUNK,
     EVAL_SEED,
 )
 from backend.ingest import ingest_pdf, clear_session, get_collection_name, get_embeddings
 from evaluation.store import save_json
 
-MIN_CHUNK_CHARS = 150   # skip tiny chunks (headers, page numbers)
+MIN_CHUNK_CHARS = 150   # min chunks needed , skip tiny chunks (headers, page numbers)
 
 # Alternate the two styles so the set is not biased towards keyword search.
 STYLES = {
@@ -59,7 +63,7 @@ class _FakeUpload:
     def getvalue(self):
         return self._data
 
-
+#this creates a clean session_id which will be saved in json
 def make_session_id(pdf_path: Path) -> str:
     stem = re.sub(r"[^A-Za-z0-9_-]", "_", pdf_path.stem)[:40].strip("_-") or "doc"
     return f"golden_{stem}"
@@ -76,11 +80,11 @@ def load_chunks(session_id: str) -> list[dict]:
         {"text": text, **(meta or {})}
         for text, meta in zip(data["documents"], data["metadatas"])
     ]
-    return sorted(chunks, key=lambda c: c.get("chunk_index", 0))
+    return sorted(chunks, key=lambda c: c.get("chunk_index", 0))  # sort the chunks by their index so the questions
 
 
 def ask_llm(llm, chunk_text: str, style: str, n: int) -> list[str]:
-    prompt = PROMPT.format(chunk=chunk_text, n=n, style=STYLES[style])
+    prompt = PROMPT.format(chunk=chunk_text, n=n, style=STYLES[style]) #creatte prompt for the LLM using the chunk text, number of questions, and style 
     reply = llm.invoke(prompt).content
     questions = json.loads(reply)["questions"]
     return [q.strip() for q in questions if isinstance(q, str) and q.strip()][:n]

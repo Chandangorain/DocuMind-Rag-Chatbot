@@ -37,3 +37,32 @@ def improvement_pct(baseline: float, new: float) -> Optional[float]:
     if baseline == 0:
         return None
     return (new - baseline) / baseline * 100
+
+
+# ---------- Set-based precision / recall (chunk-ID style) ----------
+def doc_id(doc) -> str:
+    """Chunk ID of a retrieved document, same format as the golden set's chunk_id."""
+    return f"{doc.metadata.get('source')}::{doc.metadata.get('chunk_index')}"
+
+
+def relevant_ids(item: dict, window: int = 0) -> set:
+    """IDs counted as relevant for a golden item: its chunk, plus neighbours if window > 0."""
+    return {
+        f"{item['source']}::{item['chunk_index'] + offset}"
+        for offset in range(-window, window + 1)
+    }
+
+
+def precision_at_k(retrieved: list, relevant, k: int) -> float:
+    """Share of the top k retrieved IDs that are relevant."""
+    if k <= 0:
+        return 0.0
+
+    relevant = set(relevant)
+
+    hits = 0
+    for doc in retrieved[:k]:
+        if doc in relevant:
+            hits += 1
+
+    return hits / k
